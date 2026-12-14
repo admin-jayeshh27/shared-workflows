@@ -1,0 +1,15 @@
+name: hello world reusable workflow
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: 'Name to greet'
+        required: true
+        type: string
+
+jobs:
+  hello-world-job:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Hello message
+        run: echo "Hello ${{ inputs.name }}!"
